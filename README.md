@@ -22,7 +22,7 @@ Proyecto frontend en Angular (estructura basada en Angular Universal) para la ge
 ## Clonar y preparar
 1. Clonar el repositorio:
    ```sh
-   git clone <tu-repo-url>
+   git clone <https://github.com/Joineredh19/fya-frontend.git>
    cd fya-frontend
    ```
 
