@@ -1,0 +1,92 @@
+<div class="login-wrapper">
+  <div class="grid-background"></div>
+  <div class="gradient-overlay"></div>
+
+  <div class="login-container">
+    <div class="login-card">
+      <h2 class="text-center mb-4">
+        <i class="bi bi-person-plus"></i> Crear cuenta
+      </h2>
+      <p class="text-center text-muted mb-4">Por favor, completa los siguientes campos</p>
+
+      <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle"></i> {{ successMessage }}
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+        {{ errorMessage }}
+        <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="username" class="form-label text-light">Usuario</label>
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            class="neon-input"
+            placeholder="Elige un nombre de usuario" />
+          <div class="invalid-feedback d-block" *ngIf="f['username'].touched && f['username'].invalid">
+            <span *ngIf="f['username'].errors?.['required']">El usuario es obligatorio</span>
+            <span *ngIf="f['username'].errors?.['minlength']">Mínimo 3 caracteres</span>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label text-light">Correo electrónico</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            class="neon-input"
+            placeholder="tu@email.com" />
+          <div class="invalid-feedback d-block" *ngIf="f['email'].touched && f['email'].invalid">
+            <span *ngIf="f['email'].errors?.['required']">El email es obligatorio</span>
+            <span *ngIf="f['email'].errors?.['email']">Email inválido</span>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label text-light">Contraseña</label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            class="neon-input"
+            placeholder="Mínimo 6 caracteres" />
+          <div class="invalid-feedback d-block" *ngIf="f['password'].touched && f['password'].invalid">
+            <span *ngIf="f['password'].errors?.['required']">La contraseña es obligatoria</span>
+            <span *ngIf="f['password'].errors?.['minlength']">Mínimo 6 caracteres</span>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="confirmPassword" class="form-label text-light">Confirmar contraseña</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            formControlName="confirmPassword"
+            class="neon-input"
+            placeholder="Repite tu contraseña" />
+          <div class="invalid-feedback d-block" *ngIf="f['confirmPassword'].touched && f['confirmPassword'].invalid">
+            <span *ngIf="f['confirmPassword'].errors?.['required']">Confirma tu contraseña</span>
+            <span *ngIf="f['confirmPassword'].errors?.['passwordMismatch']">Las contraseñas no coinciden</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn neon-btn w-100 mb-3" [disabled]="isLoading">
+          <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+          {{ isLoading ? 'Registrando...' : 'Registrarse' }}
+        </button>
+
+        <div class="text-center">
+          <p class="text-light mb-0">
+            ¿Ya tienes cuenta?
+            <a routerLink="/login" class="text-info text-decoration-none">Inicia sesión aquí</a>
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

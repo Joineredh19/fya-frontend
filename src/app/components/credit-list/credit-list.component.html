@@ -1,0 +1,80 @@
+<div class="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-6 py-8">
+  <div class="w-full max-w-6xl bg-white rounded-2xl shadow-lg p-8">
+
+    <!-- Título -->
+    <h2 class="text-2xl font-semibold text-center text-gray-700 mb-6">
+      Consulta de Créditos
+    </h2>
+
+    <!-- Filtros y acciones -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div class="flex flex-wrap gap-3 items-center">
+        <select class="border rounded-lg px-4 py-2 text-sm text-gray-700 focus:ring-2 focus:ring-blue-500">
+          <option>Ordenar por...</option>
+          <option>Fecha</option>
+          <option>Valor</option>
+        </select>
+
+        <input
+          type="text"
+          placeholder="Buscar por cliente o cédula..."
+          class="border rounded-lg px-4 py-2 w-64 text-sm text-gray-700 focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <div class="flex gap-2">
+        <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm transition">
+          Buscar
+        </button>
+        <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm transition">
+          Limpiar
+        </button>
+        <button class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm transition">
+          Nuevo Crédito
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="overflow-x-auto border rounded-lg">
+      <table class="min-w-full border-collapse text-sm text-gray-700">
+        <thead class="bg-gray-100 text-gray-700">
+          <tr>
+            <th class="py-3 px-4 text-left">ID</th>
+            <th class="py-3 px-4 text-left">Cliente</th>
+            <th class="py-3 px-4 text-left">Cédula</th>
+            <th class="py-3 px-4 text-left">Valor</th>
+            <th class="py-3 px-4 text-left">Tasa %</th>
+            <th class="py-3 px-4 text-left">Plazo</th>
+            <th class="py-3 px-4 text-left">Comercial</th>
+            <th class="py-3 px-4 text-left">Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let credit of filteredCredits" class="hover:bg-gray-50 border-b">
+            <td class="py-3 px-4">{{ credit.id }}</td>
+            <td class="py-3 px-4">{{ credit.nombreCliente }}</td>
+            <td class="py-3 px-4">{{ credit.cedula }}</td>
+            <td class="py-3 px-4">{{ formatCurrency(credit.valorCredito) }}</td>
+            <td class="py-3 px-4">{{ credit.tasaInteres }}%</td>
+            <td class="py-3 px-4">{{ credit.plazoMeses }} meses</td>
+            <td class="py-3 px-4">{{ credit.nombreComercial }}</td>
+            <td class="py-3 px-4">{{ formatDate(credit.fechaRegistro) }}</td>
+          </tr>
+
+          <tr *ngIf="filteredCredits.length === 0">
+            <td colspan="8" class="text-center py-4 text-gray-500">
+              No hay créditos registrados
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Total -->
+    <div class="text-right mt-4 text-sm text-gray-600">
+      Total de créditos: {{ filteredCredits.length }}
+    </div>
+
+  </div>
+</div>
